@@ -396,7 +396,7 @@ if(rangeEl){
     ? months[start.getMonth()]+" "+start.getDate()+"–"+end.getDate()+", "+end.getFullYear()
     : md(start)+" – "+md(end)+", "+end.getFullYear();
 }
-var hourSpecials={"2026-11-14":{start:600,end:1020,label:"10:00 AM – 5:00 PM",opensAt:"10 AM",until:"5 PM"}};
+var hourSpecials={"2026-11-15":{start:660,end:1020,label:"11:00 AM – 5:00 PM",opensAt:"11 AM",until:"5 PM"},"2026-11-14":{start:600,end:1020,label:"10:00 AM – 5:00 PM",opensAt:"10 AM",until:"5 PM"}};
 var closedEvening={"2026-11-13":"Closed for the evening · reopens tomorrow at 10 AM"};
 var todayKey=ymd(n);
 var hs=hourSpecials[todayKey];
