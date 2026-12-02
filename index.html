@@ -92,6 +92,9 @@ h3{font-family:"Playfair Display",serif;font-weight:700;font-size:1.2rem;margin:
 .lot{display:grid;gap:18px}
 .lot-photos{display:grid;gap:12px}
 .lot-photos img{width:100%;height:auto;border-radius:14px;border:1px solid #e7c2cf;background:#fff;display:block}
+.sold-photo{position:relative;overflow:hidden;border-radius:14px;border:1px solid #e7c2cf;background:#fff;margin:0}
+.sold-photo img{border:0;border-radius:0}
+.sold-banner{position:absolute;z-index:2;top:22%;left:-28%;right:-28%;transform:rotate(-22deg);background:linear-gradient(90deg,#7a0f2e 0%,#9f1239 18%,#e8306f 48%,#c9962c 100%);color:#fff2b8;font-family:"Abril Fatface",serif;font-size:clamp(2.4rem,11vw,3.8rem);letter-spacing:.2em;text-align:center;text-transform:uppercase;line-height:1;padding:12px 0 14px;box-shadow:0 8px 24px rgba(122,15,46,.45);border-top:3px solid rgba(255,242,184,.75);border-bottom:3px solid rgba(255,242,184,.75);pointer-events:none;text-shadow:0 2px 0 rgba(58,38,6,.3)}
 .bid{font-family:"Playfair Display",serif;font-weight:900;font-size:clamp(1.5rem,5vw,2.1rem);color:var(--hot);margin:10px 0 6px}
 .season-banner{margin:14px 0 0;padding:11px 16px;border-radius:999px;background:linear-gradient(90deg,#7a3410,#c2410c 28%,#166534 72%,#9f1239);color:#fff8e7;font-family:"Playfair Display",serif;font-size:clamp(.72rem,2.4vw,.86rem);letter-spacing:.12em;text-transform:uppercase;text-align:center;box-shadow:0 6px 16px rgba(122,52,16,.2)}
 .holiday-note{margin-top:16px}
@@ -102,7 +105,7 @@ h3{font-family:"Playfair Display",serif;font-weight:700;font-size:1.2rem;margin:
 .sale-widget .was s{text-decoration:line-through;text-decoration-thickness:2px}
 .sale-widget .bid{color:#fff2b8;margin:6px 0 4px}
 .sale-widget .wow{margin:0;font-style:italic;font-size:1.02rem;color:#fff8e7}
-@media(min-width:720px){.grid{grid-template-columns:repeat(5,1fr)}.programs{grid-template-columns:repeat(4,1fr)}.layout{grid-template-columns:repeat(3,1fr)}.lot{grid-template-columns:1.1fr .9fr;align-items:start}}
+@media(min-width:720px){.grid{grid-template-columns:repeat(5,1fr)}.programs{grid-template-columns:repeat(4,1fr)}.layout{grid-template-columns:repeat(3,1fr)}.lot{grid-template-columns:1.1fr .9fr;align-items:start}.streams{grid-template-columns:1fr 1fr}}
 .card{background:#fff;border:1px solid #f0cbd8;border-radius:14px;padding:16px 12px;text-align:center;box-shadow:0 4px 14px rgba(232,80,143,.08);position:relative;overflow:hidden}
 .card:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 40%,rgba(255,255,255,.7) 50%,transparent 60%);transform:translateX(-100%);animation:sweep 5s ease-in-out infinite}
 @keyframes sweep{60%,100%{transform:translateX(100%)}}
@@ -286,25 +289,25 @@ footer p{margin:6px 0}
 <p>Each week we put a special find on the block. Bid by phone or text, stop by the shop during open hours, or jump in when we go live.</p>
 <div class="lot">
 <div class="lot-photos">
+<figure class="sold-photo">
 <img src="auction-porsche-917.jpg" alt="Vintage Schuco Porsche 917 toy car in silver-blue Gulf livery with a red center stripe and number 3" width="861" height="1600">
+<span class="sold-banner" aria-hidden="true">Sold</span>
+</figure>
+<figure class="sold-photo">
 <img src="auction-porsche-917-markings.jpg" alt="Red underside stamped Schuco 356 213, Porsche 917 Weltmeister 1970" width="1589" height="1600">
+<span class="sold-banner" aria-hidden="true">Sold</span>
+</figure>
 </div>
 <div class="box">
 <p class="head">This Week’s Lot</p>
 <h3>Schuco Porsche 917 · Weltmeister 1970</h3>
 <p>A vintage Schuco toy marked 356 213 on the underside, with “Porsche 917 Weltmeister 1970,” plus the stamped figures 580 PS, 330 km/h, and 5000 ccm. It wears Gulf colors: silver-blue body, orange-red center stripe, number 3, and Gulf roundels on the nose.</p>
 <div class="sale-widget" id="saleWidget">
-<p class="slash">Big deal · Starting bid slashed</p>
-<p class="off">50% Off</p>
-<p class="was">Was <s>$60</s></p>
-<p class="bid">Starting bid $30</p>
-<p class="wow">Half off this classic Schuco — ready for its next home!</p>
+<p class="slash">This lot has sold</p>
+<p class="off">Sold</p>
+<p class="wow">Thank you — this classic Schuco has found its next home.</p>
 </div>
-<p class="note">Call or text (310) 340-8988 to place a bid. Sold as shown — a well-loved shop find with the honest wear you can see in the photos.</p>
-<div class="ctas" style="justify-content:flex-start;margin-top:12px">
-<a class="btn pink" href="tel:+13103408988">Call to Bid</a>
-<a class="btn goldb" href="sms:+13103408988">Text to Bid</a>
-</div>
+<p class="note">This well-loved shop find, with the honest wear you can see in the photos, has sold.</p>
 </div>
 </div>
 </section>
@@ -315,11 +318,18 @@ footer p{margin:6px 0}
 <p>Bid along from home while we pull pieces off the floor. Watch the stream right here when we go live.</p>
 <div class="streams">
 <div class="stream">
-<h3>YouTube</h3>
-<div class="frame" id="ytFrame">
-<iframe src="https://www.youtube.com/embed/7dvqRhsqhmM?rel=0" title="Chuck's Reserve on YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<h3>Chuck's Reserve The Thrift Store on Historic Main Street, Garden Grove, CA #thrifting</h3>
+<div class="frame">
+<iframe src="https://www.youtube.com/embed/hWPNlib6gNY?rel=0" title="Chuck's Reserve The Thrift Store on Historic Main Street, Garden Grove, CA #thrifting" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
-<p style="text-align:center;margin-top:8px"><a href="https://www.youtube.com/live/7dvqRhsqhmM" target="_blank" rel="noopener">Watch on YouTube</a></p>
+<p style="text-align:center;margin-top:8px"><a href="https://www.youtube.com/watch?v=hWPNlib6gNY" target="_blank" rel="noopener">Watch on YouTube</a></p>
+</div>
+<div class="stream">
+<h3>Happy Thanksgiving!</h3>
+<div class="frame">
+<iframe src="https://www.youtube.com/embed/xPVyMhWG1bU?rel=0" title="Happy Thanksgiving!" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p style="text-align:center;margin-top:8px"><a href="https://www.youtube.com/watch?v=xPVyMhWG1bU" target="_blank" rel="noopener">Watch on YouTube</a></p>
 </div>
 </div>
 <div class="ctas" id="liveLinks" hidden>
@@ -413,7 +423,7 @@ if(rangeEl){
     ? months[start.getMonth()]+" "+start.getDate()+"–"+end.getDate()+", "+end.getFullYear()
     : md(start)+" – "+md(end)+", "+end.getFullYear();
 }
-var hourSpecials={"2026-11-15":{start:660,end:1020,label:"11:00 AM – 5:00 PM",opensAt:"11 AM",until:"5 PM"},"2026-11-14":{start:600,end:1020,label:"10:00 AM – 5:00 PM",opensAt:"10 AM",until:"5 PM"}};
+var hourSpecials={"2026-12-02":{start:540,end:960,label:"9:00 AM – 4:00 PM",opensAt:"9 AM",until:"4 PM"},"2026-11-15":{start:660,end:1020,label:"11:00 AM – 5:00 PM",opensAt:"11 AM",until:"5 PM"},"2026-11-14":{start:600,end:1020,label:"10:00 AM – 5:00 PM",opensAt:"10 AM",until:"5 PM"}};
 var eveningEvents={"2026-11-21":{start:1020,end:1200,name:"Cold weather distribution",label:"5–8 PM",until:"8 PM"}};
 var closedEvening={"2026-11-13":"Closed for the evening · reopens tomorrow at 10 AM"};
 var todayKey=ymd(n);
