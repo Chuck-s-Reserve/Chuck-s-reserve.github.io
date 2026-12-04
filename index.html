@@ -423,8 +423,8 @@ if(rangeEl){
     ? months[start.getMonth()]+" "+start.getDate()+"–"+end.getDate()+", "+end.getFullYear()
     : md(start)+" – "+md(end)+", "+end.getFullYear();
 }
-var hourSpecials={"2026-12-04":{start:600,end:1320,label:"10:00 AM – 10:00 PM",opensAt:"10 AM",until:"10 PM"},"2026-12-02":{start:540,end:960,label:"9:00 AM – 4:00 PM",opensAt:"9 AM",until:"4 PM"},"2026-11-15":{start:660,end:1020,label:"11:00 AM – 5:00 PM",opensAt:"11 AM",until:"5 PM"},"2026-11-14":{start:600,end:1020,label:"10:00 AM – 5:00 PM",opensAt:"10 AM",until:"5 PM"}};
-var eveningEvents={"2026-11-21":{start:1020,end:1200,name:"Cold weather distribution",label:"5–8 PM",until:"8 PM"}};
+var hourSpecials={"2026-12-04":{start:600,end:900,label:"10:00 AM – 3:00 PM",opensAt:"10 AM",until:"3 PM"},"2026-12-02":{start:540,end:960,label:"9:00 AM – 4:00 PM",opensAt:"9 AM",until:"4 PM"},"2026-11-15":{start:660,end:1020,label:"11:00 AM – 5:00 PM",opensAt:"11 AM",until:"5 PM"},"2026-11-14":{start:600,end:1020,label:"10:00 AM – 5:00 PM",opensAt:"10 AM",until:"5 PM"}};
+var eveningEvents={"2026-12-04":{start:1020,end:1320,name:"Car Show",label:"5–10 PM",until:"10 PM"},"2026-11-21":{start:1020,end:1200,name:"Cold weather distribution",label:"5–8 PM",until:"8 PM"}};
 var closedEvening={"2026-11-13":"Closed for the evening · reopens tomorrow at 10 AM"};
 var todayKey=ymd(n);
 var hs=hourSpecials[todayKey];
@@ -454,6 +454,7 @@ if(ee){
   if(hc) hc.textContent=hc.textContent+" · "+ee.name+" "+ee.label;
   if(m>=ee.start&&m<ee.end){s.classList.remove('closed');s.classList.add('open');t.textContent=ee.name+" now · until "+ee.until;}
   else if(m>=ee.end){s.classList.remove('open');s.classList.add('closed');t.textContent="Closed now · opens tomorrow at 8 AM";}
+  else if(m<ee.start&&hs&&m>=hs.end){s.classList.remove('open');s.classList.add('closed');t.textContent="Closed now until 5 PM · "+ee.name+" tonight "+ee.label;}
   else if(m<ee.start&&!(m>=480&&m<1020)){t.textContent=t.textContent+" · "+ee.name+" tonight "+ee.label;}
   else if(m<ee.start){t.textContent=t.textContent+" · then "+ee.name.toLowerCase()+" "+ee.label;}
 }
