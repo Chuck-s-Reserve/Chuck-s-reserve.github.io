@@ -102,10 +102,11 @@ p{margin:0 0 12px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .programs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .layout{display:grid;gap:16px}
-.streams{display:grid;gap:22px}
+ .streams{display:grid;gap:22px;align-items:start}
 .stream h3{margin-bottom:10px}
 .frame{position:relative;aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden;border:1px solid var(--line)}
 .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame.short{aspect-ratio:9/16;max-width:360px;width:100%;margin:0 auto}
 @media(min-width:720px){.grid{grid-template-columns:repeat(3,1fr)}.programs{display:flex;flex-wrap:wrap;justify-content:center}.programs>.card{flex:0 1 calc(25% - 9px)}.layout{grid-template-columns:repeat(3,1fr)}.streams{grid-template-columns:1fr 1fr}}
 .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:4px;padding:20px 12px 18px;text-align:center;position:relative;overflow:hidden;transition:border-color .2s}
 .card:hover{border-color:var(--line)}
@@ -331,6 +332,13 @@ footer p{margin:6px 0}
 <iframe src="https://www.youtube.com/embed/hWPNlib6gNY?rel=0" title="Chuck's Reserve The Thrift Store on Historic Main Street, Garden Grove, CA #thrifting" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 <p style="text-align:center;margin-top:8px"><a href="https://www.youtube.com/watch?v=hWPNlib6gNY" target="_blank" rel="noopener">Watch on YouTube</a></p>
+</div>
+<div class="stream">
+<h3>Farmers Market, from Steven Gray at Chuck’s Reserve</h3>
+<div class="frame short">
+<iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2FStevenConradGrays%2Fvideos%2Ffarmers-market%2F1943875799916489%2F&show_text=false&width=360" title="Farmers Market, from Steven Gray at Chuck’s Reserve" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen="true" scrolling="no" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>
+<p style="text-align:center;margin-top:8px"><a href="https://www.facebook.com/StevenConradGrays/videos/farmers-market/1943875799916489/" target="_blank" rel="noopener">Watch on Facebook</a></p>
 </div>
 </div>
 <div class="ctas" id="liveLinks" hidden>
