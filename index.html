@@ -254,6 +254,34 @@ a:focus-visible,.btn:focus-visible,button:focus-visible,summary:focus-visible{ou
 /* Videos: single TikTok video, centered, up to 360px wide */
 #videos .streams{grid-template-columns:minmax(0,360px);justify-content:center}
 #videos .stream{min-width:0;text-align:center}
+/* Dec 18–20, 2026: car show banner + temporary weekend hours (hidden by script after their dates) */
+.wknd{max-width:860px;margin:34px auto 6px}
+.csb{position:relative;text-align:center;padding:26px 26px 22px;border:1px solid var(--gold-solid);outline:1px solid rgba(212,175,55,.45);outline-offset:5px;border-radius:3px;background:radial-gradient(ellipse at 50% 0%,rgba(212,175,55,.10),transparent 60%),linear-gradient(180deg,rgba(24,21,15,.96),rgba(10,9,7,.96));box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.csb-check{height:8px;max-width:320px;margin:0 auto 18px;background:repeating-conic-gradient(var(--gold-solid) 0 25%,#0a0907 0 50%) 0 0/16px 8px;opacity:.85;border-top:1px solid rgba(212,175,55,.4);border-bottom:1px solid rgba(212,175,55,.4)}
+.csb .csb-check:last-child{margin:18px auto 0}
+.csb-car{display:block;width:min(240px,70%);height:auto;margin:0 auto 10px}
+.csb h2{margin:6px 0 12px}
+.csb h2 em{font-style:italic;color:var(--gold-soft)}
+.csb-pill{display:inline-block;margin:0 auto 16px;padding:7px 16px;border:1px solid var(--line);border-radius:999px;font-family:"Inter",sans-serif;font-weight:500;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);background:rgba(212,175,55,.06)}
+.csb p{max-width:62ch;margin-left:auto;margin-right:auto}
+.csb-close{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(1.3rem,3.6vw,1.7rem);color:var(--gold-soft);margin-top:14px}
+.whb{margin-top:30px;text-align:center;padding:22px 20px 18px;border:1px solid var(--line);border-radius:3px;background:rgba(19,17,13,.75)}
+.whb h2{font-size:clamp(1.6rem,4.6vw,2.2rem);margin-bottom:12px}
+.whb h2 em{font-style:italic;color:var(--gold-soft)}
+.whb-list{list-style:none;margin:0 auto 12px;padding:0;max-width:560px}
+.whb-list li{display:flex;justify-content:space-between;gap:14px;padding:9px 6px;border-bottom:1px solid var(--line-soft);text-align:left}
+.whb-list li:last-child{border-bottom:0}
+.whb-day{font-weight:500;color:var(--ivory)}
+.whb-hrs{color:var(--gold-soft);text-align:right}
+.whb-list li.today-wk .whb-day:after{content:" ✦ Today";color:var(--gold-solid);font-size:.74rem;letter-spacing:.08em}
+.whb-list li.past-wk{opacity:.55}
+.whb-list li.past-wk .whb-hrs:after{content:" · Past";font-size:.74rem;letter-spacing:.08em;color:var(--muted)}
+@media(max-width:560px){.csb{padding:22px 16px 18px}.whb-list li{flex-direction:column;gap:2px}.whb-hrs{text-align:left}.csb-pill{letter-spacing:.08em;font-size:.7rem}}
+/* Videos: three vertical cards */
+#videos .streams{grid-template-columns:repeat(3,minmax(0,340px));justify-content:center;align-items:start}
+#videos .stream{min-width:0;text-align:center}
+.frame video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#000}
+@media(max-width:899px){#videos .streams{grid-template-columns:minmax(0,360px)}}
 </style>
 </head>
 <body>
@@ -285,6 +313,38 @@ a:focus-visible,.btn:focus-visible,button:focus-visible,summary:focus-visible{ou
 </header>
 
 <main id="main">
+<div class="wknd" id="weekendAnnounce">
+<section class="csb" id="car-show-banner" aria-labelledby="csbTitle">
+<div class="csb-check" aria-hidden="true"></div>
+<svg class="csb-car" viewBox="0 0 240 80" aria-hidden="true" focusable="false" fill="none" stroke="#d4af37" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 56h212"/>
+<path d="M20 56c0-12 6-18 18-19l26-3c10-12 22-19 40-19h34c14 0 24 6 33 18l31 5c12 2 18 8 18 18"/>
+<path d="M70 34c8-9 18-14 32-14h14v14z"/>
+<path d="M122 20h14c11 0 19 5 27 14h-41z"/>
+<path d="M118 20v34"/>
+<circle cx="66" cy="57" r="12" fill="#0a0907"/><circle cx="66" cy="57" r="5"/>
+<circle cx="176" cy="57" r="12" fill="#0a0907"/><circle cx="176" cy="57" r="5"/>
+<path d="M8 50h10M222 50h10"/>
+</svg>
+<p class="kicker">Historic Main Street · Garden Grove</p>
+<h2 id="csbTitle">Friday Night Car Show <em>— December 18, 2026</em></h2>
+<p class="csb-pill">Tonight · 3:00 PM – 9:00 PM PT · Historic Main Street, Garden Grove</p>
+<p>Join us tonight on Historic Main Street in Garden Grove for an evening of classic cars, community, antiques, collectibles, and unique treasures!</p>
+<p>Chuck’s Reserve will be open throughout the car show. Come explore our antiques, collectibles, and the occasional thrift find, meet our community, and support our nonprofit mission and community outreach.</p>
+<p class="csb-close">Come for the cars. Stay for the treasures. Support the mission!</p>
+<div class="csb-check" aria-hidden="true"></div>
+</section>
+<section class="whb" id="weekend-hours-banner" aria-labelledby="whbTitle">
+<p class="kicker">Temporary Hours</p>
+<h2 id="whbTitle">Special Weekend Hours <em>(Temporary · Dec 18–20, 2026)</em></h2>
+<ul class="whb-list">
+<li data-wk="2026-12-18"><span class="whb-day">Friday, December 18</span><span class="whb-hrs">3:00 PM – 9:00 PM — Car Show</span></li>
+<li data-wk="2026-12-19"><span class="whb-day">Saturday, December 19</span><span class="whb-hrs">11:00 AM – 4:00 PM</span></li>
+<li data-wk="2026-12-20"><span class="whb-day">Sunday, December 20</span><span class="whb-hrs">8:00 AM – 2:00 PM</span></li>
+</ul>
+<p class="note">Regular hours (8:00 AM – 5:00 PM daily) resume Monday, December 21.</p>
+</section>
+</div>
 <section id="mission">
 <span id="about"></span>
 <p class="kicker">Neighbors Helping Neighbors</p>
@@ -512,8 +572,20 @@ a:focus-visible,.btn:focus-visible,button:focus-visible,summary:focus-visible{ou
 <section id="videos">
 <p class="kicker">Videos</p>
 <h2>Warm Wishes from <em>Chuck’s Reserve</em></h2>
-<p>From our TikTok.</p>
+<p>Videos from @chucks.reserve.th.</p>
 <div class="streams">
+<div class="stream">
+<h3>In-Store Finds · @chucks.reserve.th</h3>
+<div class="frame short">
+<video controls playsinline preload="metadata" poster="video-finds-poster.jpg" width="576" height="1024" aria-label="In-Store Finds · @chucks.reserve.th"><source src="video-finds.mp4" type="video/mp4">Your browser does not support embedded video.</video>
+</div>
+</div>
+<div class="stream">
+<h3>Good Vibes at the Shop · @chucks.reserve.th</h3>
+<div class="frame short">
+<video controls playsinline preload="metadata" poster="video-vibes-poster.jpg" width="576" height="1024" aria-label="Good Vibes at the Shop · @chucks.reserve.th"><source src="video-vibes.mp4" type="video/mp4">Your browser does not support embedded video.</video>
+</div>
+</div>
 <div class="stream">
 <h3>From our TikTok: @chucks.reserve.th</h3>
 <div class="frame short tiktok">
@@ -630,7 +702,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible,summary:focus-visible{ou
 <p>Call or text <a href="tel:+13103408988">(310) 340-8988</a> · <a href="sms:+13103408988">Send a text</a></p>
 <p>Email <a href="mailto:chucksreserve@gmail.com">chucksreserve@gmail.com</a> · <a href="https://www.facebook.com/chucksreservethrift" target="_blank" rel="noopener">Facebook</a></p>
 <div class="collab">In collaboration with <b>Copper Penny Farms</b>, <b><a href="https://studio.stargoatstudios.here.now/" target="_blank" rel="noopener">STAR GOAT STUDIOS</a></b>, and <b><a href="https://www.facebook.com/people/Eros-Wedding-Officiant/100095280175621/" target="_blank" rel="noopener">Eros Officiant</a></b></div>
-<p class="small lunch" style="margin-top:14px">Closed 12–1 PM daily for lunch.</p>
+<p class="small lunch" id="lunchNoteFooter" style="margin-top:14px">Closed 12–1 PM daily for lunch.</p>
 <p class="small">Hours may change for Main Street events—call to confirm.</p>
 <p class="small">© <span id="yr"></span> Chuck’s Reserve · Antiques &amp; Collectibles · Neighbors Helping Neighbors · Historic Main Street, Garden Grove</p>
 </footer>
@@ -666,16 +738,43 @@ if(rangeEl){
     ? months[start.getMonth()]+" "+start.getDate()+"–"+end.getDate()+", "+end.getFullYear()
     : md(start)+" – "+md(end)+", "+end.getFullYear();
 }
-var hourSpecials={"2026-12-11":{start:720,end:1320,label:"12:00 PM – 10:00 PM",opensAt:"12 PM",until:"10 PM",noLunch:true},"2026-12-06":{start:480,end:720,label:"8:00 AM – 12:00 PM",opensAt:"8 AM",until:"12 PM"},"2026-12-04":{start:600,end:900,label:"10:00 AM – 3:00 PM",opensAt:"10 AM",until:"3 PM"},"2026-12-02":{start:540,end:960,label:"9:00 AM – 4:00 PM",opensAt:"9 AM",until:"4 PM"},"2026-11-15":{start:660,end:1020,label:"11:00 AM – 5:00 PM",opensAt:"11 AM",until:"5 PM"},"2026-11-14":{start:600,end:1020,label:"10:00 AM – 5:00 PM",opensAt:"10 AM",until:"5 PM"}};
+var hourSpecials={"2026-12-20":{start:480,end:840,label:"8:00 AM – 2:00 PM (Weekend hours)",opensAt:"8 AM",until:"2 PM",noLunch:true,weekend:true},"2026-12-19":{start:660,end:960,label:"11:00 AM – 4:00 PM (Weekend hours)",opensAt:"11 AM",until:"4 PM",noLunch:true,weekend:true},"2026-12-18":{start:900,end:1260,label:"3:00 PM – 9:00 PM (Car Show)",opensAt:"3 PM",until:"9 PM",noLunch:true,weekend:true},"2026-12-11":{start:720,end:1320,label:"12:00 PM – 10:00 PM",opensAt:"12 PM",until:"10 PM",noLunch:true},"2026-12-06":{start:480,end:720,label:"8:00 AM – 12:00 PM",opensAt:"8 AM",until:"12 PM"},"2026-12-04":{start:600,end:900,label:"10:00 AM – 3:00 PM",opensAt:"10 AM",until:"3 PM"},"2026-12-02":{start:540,end:960,label:"9:00 AM – 4:00 PM",opensAt:"9 AM",until:"4 PM"},"2026-11-15":{start:660,end:1020,label:"11:00 AM – 5:00 PM",opensAt:"11 AM",until:"5 PM"},"2026-11-14":{start:600,end:1020,label:"10:00 AM – 5:00 PM",opensAt:"10 AM",until:"5 PM"}};
 var eveningEvents={"2026-12-04":{start:1020,end:1320,name:"Car Show",label:"5–10 PM",until:"10 PM"},"2026-11-21":{start:1020,end:1200,name:"Cold weather distribution",label:"5–8 PM",until:"8 PM"}};
 var closedEvening={"2026-11-13":"Closed for the evening · reopens tomorrow at 10 AM"};
 var todayKey=ymd(n);
 var hs=hourSpecials[todayKey];
+var nextD=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);
+var nextHs=hourSpecials[ymd(nextD)];
+var nextOpens=nextHs?nextHs.opensAt:"8 AM";
 if(hs){
   var cell=document.querySelector('#hours tr[data-d="'+d+'"] td:last-child');
   if(cell) cell.textContent=hs.label;
 }
 if(hs&&hs.noLunch){var ln=document.getElementById("lunchNote");if(ln)ln.textContent="Today: open "+hs.label+". No midday closure today.";}
+
+/* Temporary weekend hours Dec 18–20, 2026 (Pacific) */
+var weekendTable={"2026-12-18":{d:"5",label:"3:00 PM – 9:00 PM (Car Show)"},"2026-12-19":{d:"6",label:"11:00 AM – 4:00 PM (Weekend hours)"},"2026-12-20":{d:"0",label:"8:00 AM – 2:00 PM (Weekend hours)"}};
+var nowStamp=todayKey+" "+(m<600?"0":"")+Math.floor(m/60)+":"+(m%60<10?"0":"")+m%60;
+var weekendActive=todayKey>="2026-12-18"&&todayKey<="2026-12-20";
+if(weekendActive){
+  Object.keys(weekendTable).forEach(function(k){var w=weekendTable[k];var c=document.querySelector('#hours tr[data-d="'+w.d+'"] td:last-child');if(c)c.textContent=w.label;});
+  var wkMsg="Temporary weekend hours are in effect December 18–20. Regular hours (8:00 AM – 5:00 PM daily) resume Monday, December 21.";
+  var lnw=document.getElementById("lunchNote");if(lnw)lnw.textContent=wkMsg;
+  var lnf=document.getElementById("lunchNoteFooter");if(lnf)lnf.textContent="Temporary weekend hours: Fri, Dec 18, 3–9 PM · Sat, Dec 19, 11 AM–4 PM · Sun, Dec 20, 8 AM–2 PM. Regular hours resume Monday, December 21.";
+}
+var csb=document.getElementById("car-show-banner");
+if(csb&&nowStamp>="2026-12-18 21:00")csb.hidden=true;
+var whb=document.getElementById("weekend-hours-banner");
+if(whb){
+  if(todayKey>="2026-12-21")whb.hidden=true;
+  whb.querySelectorAll("li[data-wk]").forEach(function(li){
+    var k=li.getAttribute("data-wk");
+    if(k===todayKey)li.classList.add("today-wk");
+    if(k<todayKey||(k==="2026-12-18"&&nowStamp>="2026-12-18 21:00"))li.classList.add("past-wk");
+  });
+}
+var wkWrap=document.getElementById("weekendAnnounce");
+if(wkWrap&&(!csb||csb.hidden)&&(!whb||whb.hidden))wkWrap.hidden=true;
 
 var s=document.getElementById('status'),t=document.getElementById('statusText');
 if(hs){
@@ -683,7 +782,7 @@ if(hs){
   s.classList.add(open?'open':'closed');
   if(open){t.textContent="Open now · until "+hs.until;}
   else if(m<hs.start){t.textContent="Closed now · opens today at "+hs.opensAt;}
-  else{t.textContent="Closed now · opens tomorrow at 8 AM";}
+  else{t.textContent="Closed now · opens tomorrow at "+nextOpens;}
 }else{
   var open=m>=480&&m<1020;
   s.classList.add(open?'open':'closed');
@@ -698,14 +797,14 @@ if(ee){
   var hc=document.querySelector('#hours tr[data-d="'+d+'"] td:last-child');
   if(hc) hc.textContent=hc.textContent+" · "+ee.name+" "+ee.label;
   if(m>=ee.start&&m<ee.end){s.classList.remove('closed');s.classList.add('open');t.textContent=ee.name+" now · until "+ee.until;}
-  else if(m>=ee.end){s.classList.remove('open');s.classList.add('closed');t.textContent="Closed now · opens tomorrow at 8 AM";}
+  else if(m>=ee.end){s.classList.remove('open');s.classList.add('closed');t.textContent="Closed now · opens tomorrow at "+nextOpens;}
   else if(m<ee.start&&hs&&m>=hs.end){s.classList.remove('open');s.classList.add('closed');t.textContent="Closed now until 5 PM · "+ee.name+" tonight "+ee.label;}
   else if(m<ee.start&&!(m>=480&&m<1020)){t.textContent=t.textContent+" · "+ee.name+" tonight "+ee.label;}
   else if(m<ee.start){t.textContent=t.textContent+" · then "+ee.name.toLowerCase()+" "+ee.label;}
 }
 if(closedEvening[todayKey]&&m>=1020){s.classList.remove('open');s.classList.add('closed');t.textContent=closedEvening[todayKey];}
 /* Daily lunch closure 12:00–1:00 PM Pacific */
-var lunchApplies=!hs||(hs.start<720&&hs.end>780);
+var lunchApplies=(!hs||(hs.start<720&&hs.end>780))&&!(hs&&hs.noLunch);
 if(lunchApplies&&!(closedEvening[todayKey]&&m>=1020)){
   if(m>=720&&m<780){s.classList.remove('open');s.classList.add('closed');t.textContent="Closed for lunch · reopens at 1 PM";}
   else if(m>=480&&m<720&&s.classList.contains('open')&&!(hs&&hs.end<=720)){t.textContent=t.textContent.replace(/until 5 PM/,"until 12 PM");}
@@ -824,6 +923,8 @@ var CAL_CATS={
  outreach:"Community Outreach"
 };
 var EVENTS=[
+ {date:"2026-12-18",start:"15:00",end:"21:00",title:"Friday Night Car Show",category:"mainstreet",status:"confirmed",
+  location:"Historic Main Street, Garden Grove",note:"Chuck’s Reserve is open throughout the car show (3:00 – 9:00 PM PT). Come for the cars, stay for the treasures, and support our nonprofit mission and community outreach."},
  {date:"2026-12-11",start:"12:00",end:"13:00",title:"Exclusive One-on-One Q&A with George Estrada",category:"workshop",status:"confirmed",
   location:"Chuck’s Reserve",note:"Subject matter expert on real estate, housing rights, and tenant rights. One-on-one Q&A available 12:00 – 1:00 PM PT."},
  {date:"2026-12-11",start:"15:00",end:"21:00",title:"Car Show",category:"mainstreet",status:"confirmed",
