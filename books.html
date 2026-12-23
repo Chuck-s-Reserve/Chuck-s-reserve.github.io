@@ -310,10 +310,10 @@ a:focus-visible,.btn:focus-visible,button:focus-visible,summary:focus-visible{ou
 <div class="collab">In collaboration with <b>Copper Penny Farms</b>, <b><a href="https://studio.stargoatstudios.here.now/" target="_blank" rel="noopener">STAR GOAT STUDIOS</a></b>, and <b><a href="https://www.facebook.com/people/Eros-Wedding-Officiant/100095280175621/" target="_blank" rel="noopener">Eros Officiant</a></b></div>
 <p>Open every day · 8:00 AM – 5:00 PM · Fellowship and classes 7:00 – 9:00 PM, unless otherwise posted</p>
 <p class="lunch">Closed 12–1 PM daily for lunch.</p>
-<div class="lunch" id="booksWeekendHours" hidden>
-<p style="margin:6px 0">Temporary weekend hours · Dec 18–20, 2026</p>
-<p style="margin:6px 0">Friday, December 18: 3:00 PM – 9:00 PM — Car Show<br>Saturday, December 19: 11:00 AM – 4:00 PM<br>Sunday, December 20: 8:00 AM – 2:00 PM</p>
-<p style="margin:6px 0">Regular hours (8:00 AM – 5:00 PM daily) resume Monday, December 21.</p>
+<div class="lunch" id="booksHolidayHours" hidden>
+<p style="margin:6px 0">Holiday hours · Dec 23–27, 2026</p>
+<p style="margin:6px 0">Wednesday, December 23: 8:00 AM – 12:00 PM<br>Thursday, December 24 – Saturday, December 26: Closed<br>Sunday, December 27: 11:00 AM – 3:00 PM (Special holiday reopening)</p>
+<p style="margin:6px 0">Regular hours (8:00 AM – 5:00 PM daily) resume Monday, December 28.</p>
 </div>
 <p class="small" style="margin-top:14px">Hours may change for Main Street events—call to confirm.</p>
 <p class="small">© 2026 Chuck’s Reserve · Antiques &amp; Collectibles · Neighbors Helping Neighbors · Historic Main Street, Garden Grove</p>
@@ -324,8 +324,8 @@ a:focus-visible,.btn:focus-visible,button:focus-visible,summary:focus-visible{ou
 var p=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Los_Angeles"}));
 function z(x){return (x<10?"0":"")+x;}
 var k=p.getFullYear()+"-"+z(p.getMonth()+1)+"-"+z(p.getDate());
-var el=document.getElementById("booksWeekendHours");
-if(el&&k>="2026-12-18"&&k<="2026-12-20")el.hidden=false;
+var el=document.getElementById("booksHolidayHours");
+if(el&&k>="2026-12-22"&&k<="2026-12-27")el.hidden=false;
 })();
 </script>
 </body>
